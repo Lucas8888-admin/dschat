@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucas2026 Admin - DeepSeek AI Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <div class="logo-container">
+                    <svg class="logo" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="48" rx="12" fill="#f8f9ff" stroke="#e0e0ff" stroke-width="1"/>
+                        <text x="24" y="30" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" fill="#667eea">DeepSeek</text>
+                        <circle cx="172" cy="24" r="10" fill="#764ba2" opacity="0.9"/>
+                        <text x="172" y="28" font-family="Arial" font-size="14" fill="white" text-anchor="middle">AI</text>
+                        <text x="24" y="44" font-family="Segoe UI" font-size="9" fill="#764ba2" opacity="0.8">Powered by DeepSeek API</text>
+                    </svg>
+                </div>
+                <h1>Lucas2026 Admin - DeepSeek AI Chat</h1>
+            </div>
+            <div class="api-key-section">
+                <input type="password" id="apiKeyInput" placeholder="请输入 DeepSeek API 密钥 (sk-开头)" autocomplete="off">
+                <button id="saveApiKeyBtn">🔑 保存密钥</button>
+            </div>
+            <div class="controls">
+                <div class="model-selector">
+                    <label for="modelSelect">模型:</label>
+                    <select id="modelSelect">
+                        <option value="deepseek-chat">deepseek-chat</option>
+                        <option value="deepseek-coder">deepseek-coder</option>
+                    </select>
+                </div>
+                <!-- ===== 新增：联网搜索开关 ===== -->
+                <div class="web-search-toggle" title="网页版暂不支持实时搜索。此功能仅在 DeepSeek 官方客户端提供（官网/APP）。开启后将添加免责声明提示。">
+                    <label class="switch">
+                        <input type="checkbox" id="webSearchToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🌐 联网搜索</span>
+                    <span class="tooltip-icon">ⓘ</span>
+                </div>
+                <button id="themeToggle" class="theme-btn">🌙 深色模式</button>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div id="chatHistory" class="chat-history">
+                <div class="welcome-message">
+                    <div class="welcome-icon">💬</div>
+                    <h2>欢迎使用 DeepSeek AI Chat</h2>
+                    <p>1. 输入您的 DeepSeek API 密钥（<a href="https://platform.deepseek.com" target="_blank" rel="noopener">获取地址</a>）</p>
+                    <p>2. 点击"保存密钥"</p>
+                    <p>3. 开始与 AI 对话！</p>
+                    <div class="security-note">
+                        🔒 您的密钥仅保存在本地浏览器，所有请求直连 DeepSeek 官方 API
+                    </div>
+                    <!-- ===== 新增：联网搜索说明 ===== -->
+                    <div class="web-search-note">
+                        <strong>ℹ️ 联网搜索说明</strong><br>
+                        当前网页版 <span class="highlight">不支持</span> 实时联网搜索功能。<br>
+                        如需使用联网搜索，请访问 <a href="https://deepseek.com" target="_blank" rel="noopener">DeepSeek 官方客户端</a>。
+                    </div>
+                </div>
+            </div>
+            <div class="input-area">
+                <textarea id="messageInput" placeholder="输入消息... (回车发送，Shift+Enter换行)" rows="1" disabled></textarea>
+                <button id="sendBtn" disabled>➤</button>
+            </div>
+        </div>
+
+        <div class="history-panel">
+            <h3>🌈 对话历史</h3>
+            <div id="historyList" class="history-list">
+                <div class="empty-history">📭 暂无对话历史</div>
+            </div>
+            <button id="clearHistoryBtn" class="clear-btn" disabled>🌩️ 清空历史</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

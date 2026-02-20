@@ -1,0 +1,19 @@
+邮件模板：
+收件人：brand@deepseek.com
+主题：Logo 使用授权申请 - Lucas2026 Admin 项目
+
+正文：
+尊敬的 DeepSeek 团队：
+
+我是开发者 Lucas2026-admin，正在构建一个基于 DeepSeek API 的个人学习项目。
+项目地址：https://github.com/Lucas2026-admin/deepseek
+部署地址：https://deepseek-chat.pages.dev（部署后）
+
+申请在项目中使用 DeepSeek 官方 Logo 用于：
+✅ 非商业用途
+✅ 个人学习项目
+✅ 明确标注 "Powered by DeepSeek API"
+
+承诺遵守品牌使用规范，仅用于界面标识，不做任何修改。
+
+盼复，感谢支持！
